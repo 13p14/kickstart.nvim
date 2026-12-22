@@ -423,12 +423,12 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  -- Cyberdream: modern, high-contrast theme on a pure black background.
+  -- Cyberdream: modern, high-contrast theme with dark and light variants.
   vim.pack.add { gh 'scottmckendry/cyberdream.nvim' }
 
   vim.opt.termguicolors = true
-  vim.opt.background = 'dark'
-  require('cyberdream').setup { italic_comments = true }
+  -- 'auto' follows 'background', which Neovim detects from the terminal's light/dark mode.
+  require('cyberdream').setup { variant = 'auto', italic_comments = true }
   vim.cmd.colorscheme 'cyberdream'
 
   -- Highlight todo, notes, etc in comments
