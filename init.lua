@@ -423,12 +423,13 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'savq/melange-nvim' }
+  -- Cyberdream: modern, high-contrast theme on a pure black background.
+  vim.pack.add { gh 'scottmckendry/cyberdream.nvim' }
 
-  -- Melange has no setup(); it follows 'background' ('dark' or 'light').
   vim.opt.termguicolors = true
   vim.opt.background = 'dark'
-  vim.cmd.colorscheme 'melange'
+  require('cyberdream').setup { italic_comments = true }
+  vim.cmd.colorscheme 'cyberdream'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
